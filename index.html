@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subways of Budapest</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Menu Screen -->
+      <div id="menuScreen" class="menu-screen">
+        <h1>🚇 Subways of Budapest</h1>
+        <p class="subtitle">Build the best metro network!</p>
+
+        <div class="menu-form">
+          <div class="input-group">
+            <label for="playerName">Player Name:</label>
+            <input
+              type="text"
+              id="playerName"
+              placeholder="Enter your name"
+              maxlength="30"
+            />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="startBtn">Start Game</button>
+        <button class="btn btn-secondary" id="rulesBtn">Game Rules</button>
+        <button class="btn btn-secondary" id="highScoresBtn">
+          View High Scores
+        </button>
+      </div>
+
+      <!-- Rules Screen -->
+      <div id="rulesScreen" class="rules-screen hidden">
+        <h2>Game Rules</h2>
+        <p>
+          <strong>Objective:</strong> Build four metro lines and score as many
+          points as possible!
+        </p>
+
+        <h3>How to Play:</h3>
+        <ul>
+          <li>
+            The game consists of 4 rounds, one for each metro line (M1-M4)
+          </li>
+          <li>Each round, draw station cards (A, B, C, D, or Joker)</li>
+          <li>Build segments by clicking on valid destination stations</li>
+          <li>
+            Segments must be straight lines (horizontal, vertical, or diagonal
+            at 45°)
+          </li>
+          <li>
+            Segments can only extend from the endpoints of your current line
+          </li>
+          <li>Station 30 (Deák tér) is a Joker and accepts any card</li>
+        </ul>
+
+        <h3>Building Rules:</h3>
+        <ul>
+          <li>
+            Click on a valid destination station (highlighted in green) to build
+            a segment
+          </li>
+          <li>Segments cannot cross each other except at stations</li>
+          <li>No parallel segments between the same two stations</li>
+          <li>Cannot revisit stations on the same metro line</li>
+          <li>Segments cannot pass through intermediate stations</li>
+        </ul>
+
+        <h3>Round Ending:</h3>
+        <ul>
+          <li>Each round ends after drawing the 8th card</li>
+          <li>You can still build with the 8th card before the round ends</li>
+        </ul>
+
+        <h3>Scoring:</h3>
+        <ul>
+          <li>
+            <strong>Round Score:</strong> (Districts × Max Stations in One
+            District) + Danube Crossings
+          </li>
+          <li>
+            <strong>Train Stations:</strong> Progressive points (0, 1, 2, 4, 6,
+            8, 11, 14, 17, 21, 25)
+          </li>
+          <li>
+            <strong>Junctions:</strong> 2 lines = 2 pts, 3 lines = 5 pts, 4
+            lines = 9 pts
+          </li>
+        </ul>
+
+        <button class="btn btn-secondary" id="backBtn">Back to Menu</button>
+      </div>
+
+      <!-- High Scores Screen -->
+      <div id="highScoresScreen" class="high-scores-screen hidden">
+        <h2>🏆 High Scores</h2>
+        <div class="scores-list" id="scoresList"></div>
+        <button class="btn btn-secondary" id="backFromScoresBtn">
+          Back to Menu
+        </button>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="gameScreen" class="game-screen hidden">
+        <div class="game-header">
+          <div class="game-info">
+            <div class="info-item">
+              <span class="info-label">Player</span>
+              <span class="info-value" id="playerNameDisplay">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Time</span>
+              <span class="info-value" id="timer">00:00</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Round</span>
+              <span class="info-value" id="roundDisplay">1/4</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Score</span>
+              <span class="info-value" id="score">0</span>
+            </div>
+          </div>
+          <div class="current-line">
+            <span class="info-label">Current Line:</span>
+            <div class="line-color" id="currentLineColor"></div>
+            <span class="info-value" id="currentLineName">-</span>
+          </div>
+          <div class="round-order">
+            <span class="info-label">Round Order:</span>
+            <div class="order-display" id="roundOrderDisplay"></div>
+          </div>
+        </div>
+
+        <div class="game-content">
+          <div class="board-container">
+            <div id="gameBoard" class="game-board"></div>
+          </div>
+
+          <div class="side-panel">
+            <h3>Current Card</h3>
+            <div class="card-display">
+              <div class="card-letter" id="currentCard">?</div>
+              <div class="card-type" id="cardType"></div>
+            </div>
+            <div class="cards-info" id="cardsInfo">Cards drawn: 0/8</div>
+            <button class="btn btn-primary draw-card-btn" id="drawCardBtn">
+              Draw Card
+            </button>
+            <button
+              class="btn btn-secondary skip-turn-btn"
+              id="skipBtn"
+              disabled
+            >
+              Skip Turn
+            </button>
+
+            <div class="train-tracker">
+              <h4>🚂 Train Stations</h4>
+              <div class="train-points" id="trainPoints"></div>
+            </div>
+
+            <div class="scores-panel">
+              <h4>Current Round</h4>
+              <div class="score-item">
+                <span class="score-label">Districts:</span>
+                <span class="score-value" id="districtScore">0</span>
+              </div>
+              <div class="score-item">
+                <span class="score-label">Max in District:</span>
+                <span class="score-value" id="maxDistrictScore">0</span>
+              </div>
+              <div class="score-item">
+                <span class="score-label">Danube Crossings:</span>
+                <span class="score-value" id="danubeScore">0</span>
+              </div>
+              <div class="score-item round-total">
+                <span class="score-label">Round Total:</span>
+                <span class="score-value" id="roundScore">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- End Game Modal -->
+    <div id="endGameModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>🎉 Game Complete!</h2>
+        <div class="final-score" id="finalScore">0</div>
+        <div class="score-breakdown" id="scoreBreakdown"></div>
+        <button class="btn btn-success" id="playAgainBtn">Play Again</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
